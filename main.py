@@ -1,10 +1,13 @@
+import sys
+
 import pygame
 
-from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state
-from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from logger import log_event, log_state
+from player import Player
+
 
 def main() -> None:
     pygame.init()
@@ -30,6 +33,11 @@ def main() -> None:
             object.draw(screen)
         # player.draw(screen)
         updatable.update(dt)
+        for object in asteroids:
+            if player.collides_with(object):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         pygame.display.flip()
         dt = clock.tick(60)/1000
 
