@@ -11,3 +11,4 @@ wheels/
 
 # Other
 .zed
+game_state.jsonl
