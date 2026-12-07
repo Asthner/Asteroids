@@ -4,10 +4,10 @@ import pygame
 
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
-from shot import Shot
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_event, log_state
 from player import Player
+from shot import Shot
 
 
 def main() -> None:
@@ -46,7 +46,7 @@ def main() -> None:
                 if bullet.collides_with(object):
                     log_event("asteroid_shot")
                     bullet.kill()
-                    object.kill()
+                    object.split()
         pygame.display.flip()
         dt = clock.tick(60)/1000
 
